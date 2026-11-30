@@ -2,9 +2,9 @@ name: CI
 
 on:
   push:
-    branches: [dev]
+    branches: [dev, main]
   pull_request:
-    branches: [dev]
+    branches: [dev, main]
 
 permissions:
   contents: read
@@ -31,6 +31,7 @@ jobs:
         run: docker build --tag api-cliente:${{ github.sha }} .
 
       - name: Guardar o JAR gerado
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: actions/upload-artifact@v4
         with:
           name: api-cliente-jar
