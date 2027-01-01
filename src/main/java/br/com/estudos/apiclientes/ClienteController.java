@@ -1,7 +1,5 @@
 package br.com.estudos.apiclientes;
 
-import java.util.List;
-
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -35,8 +33,9 @@ public class ClienteController {
     }
 
     @GetMapping
-    public List<Cliente> listar() {
-        return service.listar();
+    public ClienteListagemResponse listar() {
+        var clientes = service.listar();
+        return new ClienteListagemResponse(clientes.size(), clientes);
     }
 
     @DeleteMapping("/{id}")
